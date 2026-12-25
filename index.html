@@ -4,78 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krishna Prajapati | Full-Stack Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#14206b;--paper:#f2f4ff;--orange:#ff5a1f;--sun:#ffd23f}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:radial-gradient(ellipse at 20% 10%,#2a1660,transparent 55%),radial-gradient(ellipse at 90% 60%,#08384f,transparent 50%),#070918;background-attachment:fixed;color:#dfe6ff;font:400 16px/1.7 'Exo 2',sans-serif;overflow-x:hidden}
-h1,h2,h3,.logo{font-family:Orbitron,sans-serif;line-height:1.3}
-a{color:#6fe7ff;text-decoration:none}
-a:focus-visible{outline:2px solid #ffc857;outline-offset:3px}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.7 Literata,Georgia,serif;overflow-x:hidden}
+h1,h2,h3,.logo,.btn,nav a,.node{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;line-height:1.05;letter-spacing:.01em}
+a{color:var(--sun);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 #sky{position:fixed;inset:0;z-index:-1}
-nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;padding:14px 8%;background:#070918cc;backdrop-filter:blur(8px);z-index:10}
-nav a{margin-left:18px;color:#dfe6ff}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;padding:14px 8%;background:var(--ink);border-bottom:2px solid var(--paper);z-index:10}
+.logo{font-size:26px}
+nav a{margin-left:22px;color:var(--paper);text-decoration:none;font-size:20px}
+nav a:hover{color:var(--orange)}
 section{padding:80px 8%;max-width:1200px;margin:auto}
-h2{text-align:center;font-size:clamp(26px,4vw,38px);margin-bottom:44px}
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:50px;flex-wrap:wrap-reverse}
+h2{font-size:clamp(44px,7vw,80px);margin-bottom:30px;border-bottom:4px solid var(--orange);padding-bottom:8px}
+h3{font-size:32px}
+.hero{min-height:100vh;display:flex;align-items:center;gap:40px;flex-wrap:wrap-reverse;padding-top:110px}
 .hero>div:first-child{flex:1 1 340px}
-h1{font-size:clamp(34px,6vw,60px)}
-.hero h3{color:#ffc857;margin:12px 0}
-.btn{display:inline-block;margin:22px 12px 0 0;padding:12px 28px;border:1px solid #6fe7ff;border-radius:40px;transition:.3s}
-.btn:hover{background:#6fe7ff;color:#070918;box-shadow:0 0 28px #6fe7ff}
+h1{font-size:clamp(68px,13vw,160px);line-height:.9;margin-bottom:20px}
+.hero h3{color:var(--sun);margin-bottom:14px}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:10px 22px;font-size:21px;background:none;color:var(--paper);border:2px solid var(--paper);text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--orange);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--orange)}
 .planet{position:relative;width:300px;height:300px;margin:auto}
-.planet img,.core{position:absolute;inset:30px;width:240px;height:240px;border-radius:50%;object-fit:cover;box-shadow:0 0 60px #7b5cff}
-.core{background:radial-gradient(circle at 30% 30%,#a78bfa,#2a1660 70%)}
-.orbit{position:absolute;inset:0;border:1px dashed #6fe7ff66;border-radius:50%;animation:spin 12s linear infinite}
-.orbit::after{content:'🛰️';position:absolute;top:-14px;left:50%;font-size:28px}
+.planet img,.core{position:absolute;inset:30px;width:240px;height:240px;border-radius:50%;object-fit:cover}
+.core{background:var(--orange)}
+.orbit{position:absolute;inset:0;border:2px solid var(--paper);border-radius:50%;animation:spin 14s linear infinite}
+.orbit::after{content:'';position:absolute;top:-13px;left:50%;width:24px;height:24px;border-radius:50%;background:var(--sun)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.box,.card{background:#121636cc;border:1px solid #39407a;border-radius:18px;padding:28px}
-.skills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.skills span,.tags span{border:1px solid #7b5cff;border-radius:30px;padding:6px 16px;background:#1b1650}
-.skills span{animation:bob 4s ease-in-out infinite}
-.skills span:nth-child(3n){animation-delay:-1.3s}
-.skills span:nth-child(3n+1){animation-delay:-2.6s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
-.card{display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .3s}
-.card:hover{box-shadow:0 0 36px #7b5cff99;border-color:#6fe7ff}
-.card .icon{font-size:44px}
-.card h3{font-size:19px}
-.card ul{padding-left:18px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
-.box{max-width:750px;margin:0 auto 18px;text-align:center}
-.reveal{opacity:0;translate:0 50px;transition:opacity .7s,translate .7s}
-.reveal.on{opacity:1;translate:0 0}
-.ship{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font-size:40px;will-change:transform}
-footer{text-align:center;padding:30px;border-top:1px solid #39407a}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.ship{display:none}}
-.mission{border:1px solid #ffc85788;border-radius:28px;padding:30px;background:#0c0f2bdd;text-align:center}
-.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5cffb1;margin-right:8px;animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.2}}
+.box{max-width:68ch;margin-bottom:20px}
+.skills{display:flex;flex-wrap:wrap;gap:4px 28px;font:700 clamp(26px,3.5vw,42px)/1.3 'Big Shoulders Display',Impact,sans-serif}
+.skills span:nth-child(3n+2){color:var(--sun)}
+.skills span:nth-child(3n){color:transparent;-webkit-text-stroke:1px var(--paper)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px 40px;padding:34px 0;border-bottom:2px solid #f2f4ff55}
+.card h3{font-size:clamp(34px,4vw,52px)}
+.card ul{padding-left:20px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 16px;font-style:italic;color:#b9c3ff;margin-bottom:8px}
+@media(max-width:750px){.card{grid-template-columns:1fr}}
+.mission{background:var(--paper);color:var(--ink);padding:32px;box-shadow:10px 10px 0 var(--orange)}
+.mission .btn{color:var(--ink);border-color:var(--ink)}
+.mission .tags{color:var(--ink);margin-top:14px}
 .radar{position:relative;height:300px;max-width:700px;margin:24px auto}
-.node{position:absolute;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:grid;place-content:center;font-size:13px;line-height:1.3;border:2px solid #6fe7ff;background:#121636;z-index:1;transition:box-shadow .3s}
-.node.hit{box-shadow:0 0 40px 8px #ffc857}
-.node b{font-size:26px}
-#q{left:12%;top:50%}#gate{left:50%;top:50%;border-color:#ffc857;border-style:dashed}#small{left:86%;top:18%}#big{left:86%;top:82%;border-color:#7b5cff}
-#dot{position:absolute;left:12%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ffc857;box-shadow:0 0 18px 6px #ffc857;z-index:2;opacity:0}
-.mission .btn{background:none;color:#6fe7ff;font:inherit;cursor:pointer;margin-top:0}
-.mission .btn:hover{color:#070918;background:#6fe7ff}
-.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;font-size:13px}
-.steps span{border:1px solid #39407a;border-radius:20px;padding:4px 14px;transition:.3s}
-.steps span.on{background:#ffc857;color:#070918}
+.node{position:absolute;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:19px;background:var(--ink);color:var(--paper);z-index:1}
+.node.hit{background:var(--orange)}
+#q{left:12%;top:50%}#gate{left:50%;top:50%;border:4px dashed var(--sun)}#small{left:86%;top:18%}#big{left:86%;top:82%}
+#dot{position:absolute;left:12%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--orange);z-index:2;opacity:0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.steps span{border-bottom:4px solid #14206b33;padding:0 8px}
+.steps span.on{border-color:var(--orange)}
+.reveal{opacity:0;transition:opacity .6s}
+.reveal.on{opacity:1}
+.ship{position:fixed;left:0;top:0;z-index:5;pointer-events:none;width:40px}
+.ship svg{display:block;width:100%}
+footer{text-align:center;padding:30px;border-top:2px solid var(--paper)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.ship{display:none}}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
 
 <nav>
-  <span class="logo">🚀 Krishna</span>
+  <span class="logo">Krishna Prajapati</span>
   <div><a href="#about">About</a><a href="#skills">Skills</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
 </nav>
 
 <section class="hero">
   <div>
-    <h1>Hi, I'm Krishna 👋</h1>
+    <h1>Krishna<br>Prajapati</h1>
     <h3 id="type">Full-Stack Developer</h3>
     <p>MCA student and AI enthusiast building LLM-powered applications, RAG pipelines and machine learning solutions, along with full-stack web apps.</p>
     <a class="btn" href="resume.pdf" download>Download resume</a>
@@ -84,7 +80,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #39407a}
   </div>
   <div class="planet">
     <div class="core"></div>
-    <img src="passports_siz_photo.jpg" alt="Krishna Prajapati" onerror="this.remove()">
+    <img src="f1.jpg" alt="Krishna Prajapati" onerror="this.remove()">
     <div class="orbit"></div>
   </div>
 </section>
@@ -104,13 +100,13 @@ footer{text-align:center;padding:30px;border-top:1px solid #39407a}
 <section id="now">
   <h2>Currently building</h2>
   <div class="mission reveal">
-    <h3><span class="live"></span>AutoDistill</h3>
-    <p>A self-improving platform that cuts LLM costs by finding which queries a small model can safely handle, training it, rolling it out gradually and watching for drift.</p>
+    <h3>AutoDistill</h3>
+    <p>My MCA capstone: a self-improving platform that cuts LLM costs by finding which queries a small model can safely handle, training it, rolling it out gradually and watching for drift.</p>
     <div class="radar" aria-hidden="true">
-      <div class="node" id="q"><b>💬</b>Query</div>
-      <div class="node" id="gate"><b>🛡️</b>Safety gate</div>
-      <div class="node" id="small"><b>🌙</b>Small model</div>
-      <div class="node" id="big"><b>🪐</b>Large model</div>
+      <div class="node" id="q">Query</div>
+      <div class="node" id="gate">Safety gate</div>
+      <div class="node" id="small">Small model</div>
+      <div class="node" id="big">Large model</div>
       <div id="dot"></div>
     </div>
     <button class="btn" data-pass="">Send a query (today)</button>
@@ -124,42 +120,39 @@ footer{text-align:center;padding:30px;border-top:1px solid #39407a}
 
 <section id="projects">
   <h2>Featured projects</h2>
-  <div class="grid">
+  <div>
     <article class="card reveal">
-      <div class="icon">🛕</div>
-      <h3>YatraVerse AI</h3>
-      <p>AI-powered travel app for Indian heritage</p>
-      <ul>
+      <div><h3>YatraVerse AI</h3><p>AI-powered travel app for Indian heritage</p></div>
+      <div><ul>
         <li>Kotlin Android app with login, destination browsing and an “Ask Yatra” chat covering 9 monuments, backed by Spring Boot, JWT and PostgreSQL.</li>
         <li>RAG pipeline with 55 chunks, BGE-M3 embeddings and pgvector search.</li>
         <li>A self-hosted Qwen3 4B model answers from retrieved context and says “I don’t know” to off-topic questions.</li>
       </ul>
       <div class="tags"><span>Kotlin</span><span>Spring Boot</span><span>FastAPI</span><span>RAG</span><span>pgvector</span><span>Ollama</span></div>
-      <a href="https://github.com/Krishna-0510/yatraverse" target="_blank" rel="noopener">View GitHub</a>
+      <a href="https://github.com/Krishna-0510/yatraverse" target="_blank" rel="noopener">View code</a>
+    </div>
     </article>
     <article class="card reveal">
-      <div class="icon">🧠</div>
-      <h3>MindWatch</h3>
-      <p>AI-based web application</p>
-      <ul>
+      <div><h3>MindWatch</h3><p>AI-based web application</p></div>
+      <div><ul>
         <li>ML classification model served through FastAPI and used by a React frontend.</li>
         <li>Basic RAG pipeline that fetches context before generating LLM responses.</li>
         <li>End-to-end data preparation and model integration.</li>
       </ul>
       <div class="tags"><span>Python</span><span>FastAPI</span><span>REST API</span><span>RAG</span><span>React.js</span></div>
       <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">View GitHub</a>
+    </div>
     </article>
     <article class="card reveal">
-      <div class="icon">🛒</div>
-      <h3>Krishna Kirana Stores</h3>
-      <p>Full-stack retail platform</p>
-      <ul>
+      <div><h3>Krishna Kirana Stores</h3><p>Full-stack retail platform</p></div>
+      <div><ul>
         <li>Working web app for a local grocery store with a React frontend and REST API backend.</li>
         <li>JWT authentication for admin and store operations.</li>
         <li>Normalized MySQL schemas for products, orders and users.</li>
       </ul>
       <div class="tags"><span>React.js</span><span>REST API</span><span>JWT Auth</span><span>MySQL</span></div>
       <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">View GitHub</a>
+    </div>
     </article>
   </div>
 </section>
@@ -173,13 +166,13 @@ footer{text-align:center;padding:30px;border-top:1px solid #39407a}
 <section id="contact">
   <h2>Let's connect</h2>
   <div class="box reveal">
-    <p>📧 <a href="mailto:kp602552@gmail.com">kp602552@gmail.com</a></p>
-    <p>💻 <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">github.com/Krishna-0510</a></p>
-    <p>🔗 <a href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p>Email: <a href="mailto:kp602552@gmail.com">kp602552@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">github.com/Krishna-0510</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank" rel="noopener">krishna-prajapati</a></p>
   </div>
 </section>
 
-<footer>© 2026 Krishna Prajapati. Click empty space to launch a ship 🚀</footer>
+<footer>© 2026 Krishna Prajapati. Click empty space to launch a ship.</footer>
 
 <script>
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -193,15 +186,20 @@ addEventListener('resize', size); size();
 
 // empty strip beside the content, where ships are allowed to fly
 const gutter = () => Math.max(0, (innerWidth-1200)/2) + Math.min(innerWidth,1200)*.08;
+const art = {
+  rocket:'<svg viewBox="0 0 40 70"><path d="M20 0C32 12 31 32 28 48H12C9 32 8 12 20 0Z" fill="#f2f4ff"/><path d="M12 34L2 56l11-6zM28 34l10 22-11-6z" fill="#ff5a1f"/><circle cx="20" cy="23" r="6" fill="#14206b"/><path d="M14 51h12l-6 18z" fill="#ffd23f"/></svg>',
+  saucer:'<svg viewBox="0 0 60 36"><path d="M18 18a12 14 0 0 1 24 0z" fill="#ffd23f"/><ellipse cx="30" cy="22" rx="29" ry="9" fill="#ff5a1f"/><path d="M14 22h4M28 25h4M42 22h4" stroke="#f2f4ff" stroke-width="4"/></svg>'
+};
 function launch(right, py, icon){
   if (still || ships.length > 8) return;
   const el = document.createElement('div');
-  el.className = 'ship'; el.textContent = icon;
+  el.className = 'ship'; el.innerHTML = art[icon];
+  el.dataset.kind = icon;
   document.body.appendChild(el);
   ships.push({el, right, y:py, v:.3+Math.random()*.4, t:Math.random()*100});
 }
-['🚀','🛸','🚀','🛸'].forEach((icon,i) => launch(i%2, innerHeight*(i+1)/5, icon));
-addEventListener('click', e => { if (!e.target.closest('a,.card,.box,nav')) launch(e.clientX > innerWidth/2, innerHeight, '🚀'); });
+['rocket','saucer','rocket','saucer'].forEach((icon,i) => launch(i%2, innerHeight*(i+1)/5, icon));
+addEventListener('click', e => { if (!e.target.closest('a,.card,.box,nav')) launch(e.clientX > innerWidth/2, innerHeight, 'rocket'); });
 
 function frame(){
   x.clearRect(0,0,c.width,c.height);
@@ -211,7 +209,7 @@ function frame(){
     if (!still && (s.y += s.s) > c.height) s.y = 0;
   }
   if (!still && Math.random() < .012) meteors.push({x:Math.random()*c.width, y:0, life:60});
-  x.strokeStyle = '#6fe7ff';
+  x.strokeStyle = '#ff5a1f';
   meteors = meteors.filter(m => m.life-- > 0);
   for (const m of meteors){
     x.globalAlpha = m.life/60;
@@ -227,9 +225,8 @@ function frame(){
     const room = Math.max(0, g-size*1.3);
     const off = room*(.5+.4*Math.sin(s.t));
     const px = s.right ? document.documentElement.clientWidth-off-size*1.3 : off;
-    // turn the rocket emoji to point upward
-    const angle = s.el.textContent === '🚀' ? -45 : Math.sin(s.t*3)*8;
-    s.el.style.fontSize = size+'px';
+    const angle = s.el.dataset.kind === 'rocket' ? 0 : Math.sin(s.t*3)*8;
+    s.el.style.width = size+'px';
     s.el.style.transform = `translate(${px}px,${s.y}px) rotate(${angle}deg)`;
   }
   if (!still) requestAnimationFrame(frame);
@@ -238,27 +235,6 @@ frame();
 
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), {threshold:.1});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-document.querySelectorAll('.card').forEach(card => {
-  card.onmousemove = e => {
-    if (still) return;
-    const r = card.getBoundingClientRect();
-    card.style.transform = `perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`;
-  };
-  card.onmouseleave = () => card.style.transform = '';
-});
-
-const roles = ['Full-Stack Developer','AI/ML Enthusiast','MCA Student'], out = document.getElementById('type');
-let n = 0, len = roles[0].length, step = -1;
-function type(){
-  len += step;
-  out.textContent = roles[n].slice(0, len) || '\u00a0';
-  let wait = step > 0 ? 90 : 45;
-  if (len <= 0){ step = 1; n = (n+1) % roles.length; }
-  else if (len >= roles[n].length){ step = -1; wait = 1600; }
-  setTimeout(type, wait);
-}
-if (!still) setTimeout(type, 2000);
 
 const dot = document.getElementById('dot'), log = document.getElementById('log');
 let busy = false;
