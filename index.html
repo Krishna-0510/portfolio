@@ -1,459 +1,80 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Krishna Prajapati | AI/ML Developer</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<meta name="description" content="Portfolio of Krishna Prajapati, MCA student at VIT Bhopal building LLM applications, RAG pipelines, machine learning and full-stack web apps.">
-<link rel="canonical" href="https://krishna-portfolio-zeta-neon.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Krishna Prajapati | AI/ML Developer">
-<meta property="og:description" content="Portfolio of Krishna Prajapati, MCA student at VIT Bhopal building LLM applications, RAG pipelines, machine learning and full-stack web apps.">
-<meta property="og:url" content="https://krishna-portfolio-zeta-neon.vercel.app/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Krishna Prajapati", "url": "https://krishna-portfolio-zeta-neon.vercel.app/", "description": "Portfolio of Krishna Prajapati, MCA student at VIT Bhopal building LLM applications, RAG pipelines, machine learning and full-stack web apps.", "affiliation": {"@type": "CollegeOrUniversity", "name": "VIT Bhopal"}, "sameAs": ["https://github.com/Krishna-0510", "https://www.linkedin.com/in/krishna-prajapati-781481343/", "https://leetcode.com/u/5umI5BzB0l/"]}</script>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#fbfbf8;--paper:#14206b;--orange:#ff5a1f;--sun:#c2410c}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--ink);color:var(--paper);font:400 17px/1.7 Literata,Georgia,serif;overflow-x:hidden}
-h1,h2,h3,.logo,.btn,nav a,.node{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;line-height:1.05;letter-spacing:.01em}
-a{color:var(--sun);text-underline-offset:4px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-#sky{position:fixed;inset:0;z-index:-1}
-nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;padding:14px 8%;background:var(--ink);border-bottom:2px solid var(--paper);z-index:10}
-.logo{font-size:26px}
-nav a{margin-left:22px;color:var(--paper);text-decoration:none;font-size:20px}
-nav a:hover{color:var(--orange)}
-section{padding:80px 8%;max-width:1200px;margin:auto}
-h2{font-size:clamp(44px,7vw,80px);margin-bottom:30px;border-bottom:4px solid var(--orange);padding-bottom:8px}
-h3{font-size:32px}
-.hero{min-height:100vh;display:flex;align-items:center;gap:40px;flex-wrap:wrap-reverse;padding-top:110px}
-.hero>div:first-child{flex:1 1 340px}
-h1{font-size:clamp(68px,13vw,160px);line-height:.9;margin-bottom:20px}
-.hero h3{color:var(--sun);margin-bottom:14px}
-.btn{display:inline-block;margin:22px 10px 0 0;padding:10px 22px;font-size:21px;background:none;color:var(--paper);border:2px solid var(--paper);text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--orange);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--orange)}
-.planet{position:relative;width:300px;height:300px;margin:auto}
-.planet img,.core{position:absolute;inset:30px;width:240px;height:240px;border-radius:50%;object-fit:cover}
-.core{background:var(--orange)}
-.orbit{position:absolute;inset:0;border:2px solid var(--paper);border-radius:50%;animation:spin 14s linear infinite}
-.orbit::after{content:'';position:absolute;top:-13px;left:50%;width:24px;height:24px;border-radius:50%;background:var(--sun)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.box{max-width:68ch;margin-bottom:20px}
-.skills{display:flex;flex-wrap:wrap;gap:4px 28px;font:700 clamp(26px,3.5vw,42px)/1.3 'Big Shoulders Display',Impact,sans-serif}
-.skills span:nth-child(3n+2){color:var(--sun)}
-.skills span:nth-child(3n){color:transparent;-webkit-text-stroke:1px var(--paper)}
-.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px 40px;padding:34px 0;border-bottom:2px solid #14206b33}
-.card h3{font-size:clamp(34px,4vw,52px)}
-.card ul{padding-left:20px;margin-bottom:12px}
-.tags{display:flex;flex-wrap:wrap;gap:4px 16px;font-style:italic;color:#4a5280;margin-bottom:8px}
-@media(max-width:750px){.card{grid-template-columns:1fr}}
-.mission{background:var(--paper);color:var(--ink);padding:32px;box-shadow:10px 10px 0 var(--orange)}
-.mission .btn{color:var(--ink);border-color:var(--ink)}
-.mission .tags{color:var(--ink);margin-top:14px}
-.radar{position:relative;height:300px;max-width:700px;margin:24px auto}
-.node{position:absolute;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:19px;background:var(--ink);color:var(--paper);z-index:1}
-.node.hit{background:var(--orange)}
-#q{left:12%;top:50%}#gate{left:50%;top:50%;border:4px dashed var(--sun)}#small{left:86%;top:18%}#big{left:86%;top:82%}
-#dot{position:absolute;left:12%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--orange);z-index:2;opacity:0}
-.steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
-.steps span{border-bottom:4px solid #ffffff33;padding:0 8px}
-.steps span.on{border-color:var(--orange)}
-.reveal{opacity:0;transition:opacity .6s}
-.reveal.on{opacity:1}
-.ship{position:fixed;left:0;top:0;z-index:5;pointer-events:none;width:40px}
-.ship svg{display:block;width:100%}
-footer{text-align:center;padding:30px;border-top:2px solid var(--paper)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.ship{display:none}}
-nav{align-items:center;padding-top:6px;padding-bottom:6px}
-.logo svg{display:block}
-.links .btn{min-width:100px;text-align:center;font-size:30px;margin-right:18px}
-nav{padding-inline:calc(max(0px,(100% - 1200px)/2) + min(100%,1200px)*.08)}
-.sky-map{display:block;width:100%;max-width:640px;margin:auto}
-.sky-map polyline{fill:none;stroke:#14206b33;stroke-dasharray:4 4}
-.sky-map text{fill:var(--paper);font-size:13px;text-anchor:middle}
-.star{fill:var(--sun);animation:blink 3s ease-in-out infinite}
-.stats,.patches{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 36px;margin-top:20px}
-.stats b{font:900 48px 'Big Shoulders Display',Impact,sans-serif;color:var(--sun);margin-right:6px}
-.patches span{width:110px;height:110px;border-radius:50%;border:3px solid var(--orange);outline:2px dashed var(--paper);outline-offset:-10px;display:grid;place-content:center;text-align:center;padding:16px;font:700 20px/1.1 'Big Shoulders Display',Impact,sans-serif}
-@keyframes blink{50%{opacity:.6}}
-h2{border-bottom:2px solid var(--paper)}
-.tiles,.work,.talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}
-.work,.talk{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
-.tile,.work .card{background:#fff;border:1px solid #14206b26;border-top:5px solid var(--orange);padding:24px}
-.tile ul{list-style:none;margin-top:12px}
-.tile li{border-bottom:1px solid #14206b1a;padding:5px 0;font-size:15px}
-.work .card{display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.work .card:hover{transform:translateY(-4px);box-shadow:8px 8px 0 #14206b1a}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;overflow-wrap:anywhere}
-#copy{font:inherit;background:none;border:1px solid var(--paper);color:var(--paper);padding:4px 14px;cursor:pointer}
-label{display:block;margin-top:14px;font-size:15px}
-input,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #14206b44;background:var(--ink);color:var(--paper)}
-/* layout and spacing */
-section{padding-top:56px;padding-bottom:56px}
-h2{font-size:clamp(40px,5vw,60px);margin-bottom:28px}
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center;min-height:100vh;padding-top:100px}
-h1{font-size:clamp(60px,9vw,128px);line-height:1;margin-bottom:24px}
-.hero .role{display:inline-block;background:var(--paper);color:#fff;font:400 18px/1.4 Literata,Georgia,serif;padding:8px 18px;border-left:8px solid var(--orange);margin-bottom:20px}
-.hero .role i{color:#ffd23f}
-.hero p:not(.role){max-width:56ch}
-/* one full-width row per skill group and per project, so nothing is left over */
-.tiles,.work{display:block}
-.tiles .tile{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px 32px;align-items:center;border:0;border-bottom:1px solid #14206b26;background:none;padding:20px 0}
-.tile ul{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-.tile li{border:1px solid #14206b33;background:#fff;padding:4px 14px;border-radius:30px}
-.work .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 40px;margin-bottom:20px;padding:28px;border-top:1px solid #14206b26;border-left:6px solid var(--orange)}
-.work .card h3{font-size:36px}
-@media(max-width:750px){
-  .hero{grid-template-columns:1fr;gap:24px}
-  .hero .planet{order:-1}
-  .tiles .tile,.work .card{grid-template-columns:1fr}
-}
-nav a.logo{margin-left:-5px}
-#burger{display:none}
-@media(max-width:900px){
-  nav{flex-wrap:wrap}
-  #burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:8px;background:none;border:0;cursor:pointer}
-  #burger i{display:block;height:3px;border-radius:2px;background:var(--paper);transition:transform .25s,opacity .25s}
-  #burger[aria-expanded="true"] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
-  #burger[aria-expanded="true"] i:nth-child(2){opacity:0}
-  #burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
-  #menu{display:none;width:100%;padding-bottom:8px}
-  #menu.open{display:block}
-  #menu a{display:block;margin:0;padding:12px 0;font-size:26px;border-top:1px solid #8890c055}
-}
-:root{--card:#fff;--line:#14206b26;--muted:#4a5280;--hi:#ffd23f}
-:root[data-theme="dark"]{--ink:#14206b;--paper:#f2f4ff;--sun:#ffd23f;--card:#1d2a7d;--line:#f2f4ff33;--muted:#b9c3ff;--hi:#c2410c}
-body{transition:background-color .3s,color .3s}
-.logo text{fill:var(--paper)}
-.tile,.work .card,.tile li{background:var(--card);border-color:var(--line)}
-.work .card{border-left-color:var(--orange)}
-.tile{border-top-color:var(--orange)}
-.tiles .tile{background:none;border-bottom-color:var(--line)}
-.sky-map polyline{stroke:var(--line)}
-.tags{color:var(--muted)}
-.mission .tags{color:var(--ink)}
-input,textarea{border-color:var(--line)}
-.steps span{border-bottom-color:var(--line)}
-.mission .steps span{border-bottom-color:#8890c066}
-.steps span.on,.mission .steps span.on{border-color:var(--orange)}
-.hero .role{color:var(--ink)}
-.hero .role i{color:var(--hi)}
-#theme{order:3;margin-left:22px;font:700 17px 'Big Shoulders Display',Impact,sans-serif;background:none;color:var(--paper);border:2px solid var(--paper);border-radius:30px;padding:4px 14px;cursor:pointer}
-#menu{margin-left:auto}
-@media(max-width:750px){#theme{order:0;margin:0 8px 0 auto}#menu{order:4;margin:0}}
-html,body{overflow-x:clip}
-.hero .btn{font-size:19px;padding:9px 15px;margin-right:6px}
-/* top bar: theme switch stays in the right corner */
-nav{min-height:68px}
-#theme{width:68px;padding:4px 0;text-align:center}
-@media(min-width:901px){
-  nav{flex-wrap:nowrap;padding-right:max(112px,calc(max(0px,(100% - 1200px)/2) + min(100%,1200px)*.08))}
-  #theme{position:absolute;right:20px;top:50%;transform:translateY(-50%);margin:0}
-}
-@media(max-width:900px){
-  nav{padding-left:8%;padding-right:12px;column-gap:6px}
-  nav a.logo{margin-left:-4px}
-  .logo svg{width:160px;height:auto}
-  #burger{order:1;margin-left:auto}
-  #theme{order:2;margin:0}
-  #menu{order:3}
-}
-@media(max-width:750px){
-  .hero{padding-top:96px}
-  .planet{width:min(300px,100%);height:auto;aspect-ratio:1}
-  .planet img,.core{inset:10%;width:80%;height:80%}
-  .hero .role{font-size:15px;padding:8px 12px;border-left-width:6px}
-}
-/* headline */
-.hero h1{margin-bottom:26px;text-transform:uppercase}
-.who{display:block;font-size:24px;letter-spacing:.12em;line-height:1.2;margin-bottom:18px}
-.who small{display:block;font:400 14px/1.6 Literata,Georgia,serif;letter-spacing:.08em;color:var(--muted)}
-.big{display:block;font-size:clamp(80px,9.5vw,124px);line-height:.88;letter-spacing:0}
-.mark{position:relative;display:inline-block}
-.mark svg{position:absolute;left:0;bottom:-.14em;width:104%;height:.22em;overflow:visible}
-.mark path{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:draw 1.1s ease-out .3s backwards}
-.mark circle{fill:var(--orange)}
-@keyframes draw{from{stroke-dashoffset:1}}
-@media(max-width:750px){.big{font-size:clamp(54px,18vw,128px)}.who{font-size:20px}}
-</style>
-</head>
-<body>
-<canvas id="sky"></canvas>
+$file = Join-Path (Get-Location) "index.html"
+if (-not (Test-Path $file)) { Write-Host "index.html not found in this folder"; return }
+Copy-Item $file "$file.before-update.bak"
+$html = [IO.File]::ReadAllText($file)
 
-<nav>
-  <a class="logo" href="#" aria-label="Krishna’s Orbit, back to top">
-    <svg viewBox="0 0 220 56" width="200" height="51">
-      <g>
-        <path id="path" d="M6 28a104 22 0 1 0 208 0a104 22 0 1 0 -208 0" fill="none" stroke="#ff3b30" stroke-width="1.2" opacity=".55"/>
-        <text x="110" y="29" dominant-baseline="central" text-anchor="middle" font-size="28" fill="#14206b">Krishna’s Orbit</text>
-        <circle r="5.5" fill="#ff3b30"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#path"/></animateMotion></circle>
-      </g>
-    </svg>
-  </a>
-  <button id="theme" type="button"></button>
+# 1. Photo
+$html = $html -replace '<img src="data:image/jpeg;base64,[^"]*"', '<img src="portfolio_image.png" style="object-position:50% 20%"'
+
+# 2. Navbar (skipped if already applied)
+if ($html -notmatch 'id="topnav"') {
+
+$nav = @'
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<nav id="topnav">
+  <a class="logo" href="#" aria-label="Krishna Prajapati, back to top">Krishna Prajapati<i></i></a>
   <button id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
-  <div id="menu"><a href="#about">About</a><a href="#skills">Skills</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <div id="menu">
+    <a href="#">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </div>
+  <button id="theme" type="button"></button>
+  <a class="talk-btn" href="#contact">Let&rsquo;s talk &#8599;</a>
 </nav>
+'@
 
-<section class="hero">
-  <div>
-    <h1>
-      <span class="who">Krishna Prajapati<small>MCA student, VIT Bhopal</small></span>
-      <span class="big">AI &amp; ML<br><span class="mark">Developer<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 20Q130 4 284 12"/><path pathLength="1" d="M36 27Q150 14 262 21"/><circle cx="291" cy="12" r="6"/></svg></span></span>
-    </h1>
-    <p>MCA student and AI/ML enthusiast building LLM-powered applications, RAG pipelines and machine learning solutions, along with full-stack web apps.</p>
-    <a class="btn" href="resume.pdf" download>Download resume</a>
-    <a class="btn" href="#projects">View my work</a>
-    <a class="btn" href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-  <div class="planet">
-    <div class="core"></div>
-    <img src="portfolio_image.png" alt="Krishna Prajapati" style="object-position:50% 20%" onerror="this.remove()">
-    <div class="orbit"></div>
-  </div>
-</section>
-
-<section id="about">
-  <h2>About me</h2>
-  <p class="box reveal">I'm a dedicated developer with a strong foundation in full-stack web development and machine learning. With expertise in MERN stack, .NET, and cloud deployment platforms like Vercel and Firebase, I build end-to-end solutions from concept to production. I'm passionate about leveraging modern technologies to solve real-world problems.</p>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="tiles"><div class="tile reveal"><h3>AI and LLM</h3><ul><li>RAG pipelines</li><li>Embeddings and pgvector</li><li>Ollama</li><li>Machine learning</li><li>Feature engineering</li><li>Scikit-learn</li></ul></div><div class="tile reveal"><h3>Backend</h3><ul><li>FastAPI</li><li>Spring Boot</li><li>Flask</li><li>Node.js and Express</li><li>.NET</li><li>REST APIs and JWT</li></ul></div><div class="tile reveal"><h3>Web and mobile</h3><ul><li>React.js</li><li>Android with Kotlin</li><li>JavaScript</li><li>HTML and CSS</li><li>Bootstrap</li><li>Streamlit</li></ul></div><div class="tile reveal"><h3>Languages and data</h3><ul><li>Python</li><li>Java</li><li>C++</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li></ul></div></div>
-</section>
-
-<section id="leetcode">
-  <h2>LeetCode constellation</h2>
-  <p class="box">Each star is a topic I practise. The bigger the star, the more problems solved.</p>
-  <svg class="sky-map reveal" viewBox="0 0 400 340" role="img" aria-label="LeetCode problems solved by topic">
-    <polyline points="75,85 200,50 310,80 330,215 235,290 90,275 60,185 75,85"/>
-    <g><circle class="star" style="animation-delay:-0.0s" cx="190" cy="165" r="14.1"/><text x="190" y="195">Array 103</text></g>
-    <g><circle class="star" style="animation-delay:-0.4s" cx="75" cy="85" r="11.4"/><text x="75" y="112">Database 55</text></g>
-    <g><circle class="star" style="animation-delay:-0.8s" cx="310" cy="80" r="11.4"/><text x="310" y="107">String 55</text></g>
-    <g><circle class="star" style="animation-delay:-1.2s" cx="330" cy="215" r="10.2"/><text x="330" y="241">Math 39</text></g>
-    <g><circle class="star" style="animation-delay:-1.6s" cx="235" cy="290" r="10.2"/><text x="235" y="316">Hash Table 38</text></g>
-    <g><circle class="star" style="animation-delay:-2.0s" cx="90" cy="275" r="9.7"/><text x="90" y="301">Two Pointers 32</text></g>
-    <g><circle class="star" style="animation-delay:-2.4s" cx="200" cy="50" r="9.4"/><text x="200" y="75">Dynamic Programming 29</text></g>
-    <g><circle class="star" style="animation-delay:-2.8s" cx="60" cy="185" r="6.8"/><text x="60" y="208">Divide &amp; Conquer 8</text></g>
-  </svg>
-  <p class="stats"><span><b>183</b> solved in C++</span><span><b>55</b> solved in MySQL</span></p>
-  <div class="patches"><span>50 Days 2026</span><span>100 Days 2026</span><span>Top SQL 50</span></div>
-  <p style="text-align:center"><a class="btn" href="https://leetcode.com/u/5umI5BzB0l/" target="_blank" rel="noopener">View LeetCode ↗</a></p>
-</section>
-
-<section id="now">
-  <h2>Currently building</h2>
-  <div class="mission reveal">
-    <h3>AutoDistill</h3>
-    <p>My MCA capstone: a self-improving platform that cuts LLM costs by finding which queries a small model can safely handle, training it, rolling it out gradually and watching for drift.</p>
-    <div class="radar" aria-hidden="true">
-      <div class="node" id="q">Query</div>
-      <div class="node" id="gate">Safety gate</div>
-      <div class="node" id="small">Small model</div>
-      <div class="node" id="big">Large model</div>
-      <div id="dot"></div>
-    </div>
-    <button class="btn" data-pass="">Send a query (today)</button>
-    <button class="btn" data-pass="1">Demo: adapter approved</button>
-    <p id="log" aria-live="polite">Press a button to watch a query travel.</p>
-    <div class="steps"><span>Log</span><span>Cluster</span><span>Teach</span><span>Train (QLoRA)</span><span>Gate</span><span>Canary</span><span>Monitor drift</span></div>
-    <p><strong>Progress so far:</strong> the safety gate rejected both tested adapters because the AI judge failed calibration against human labels. Rollback and drift handling are demonstrated in simulation, with a 61.9% cost saving on synthetic traffic at assumed prices.</p>
-    <div class="tags" style="justify-content:center;margin-top:14px"><span>Qwen2.5</span><span>QLoRA</span><span>PyTorch</span><span>FastAPI</span><span>Ollama</span><span>scikit-learn</span></div>
-  </div>
-</section>
-
-<section id="projects">
-  <h2>Featured projects</h2>
-  <div class="work">
-    <article class="card reveal">
-      <div><h3>YatraVerse AI</h3><p>AI-powered travel app for Indian heritage</p></div>
-      <div><ul>
-        <li>Kotlin Android app with login, destination browsing and an “Ask Yatra” chat covering 9 monuments, backed by Spring Boot, JWT and PostgreSQL.</li>
-        <li>RAG pipeline with 55 chunks, BGE-M3 embeddings and pgvector search.</li>
-        <li>A self-hosted Qwen3 4B model answers from retrieved context and says “I don’t know” to off-topic questions.</li>
-      </ul>
-      <div class="tags"><span>Kotlin</span><span>Spring Boot</span><span>FastAPI</span><span>RAG</span><span>pgvector</span><span>Ollama</span></div>
-      <a href="https://github.com/Krishna-0510/yatraverse" target="_blank" rel="noopener">View GitHub</a>
-    </div>
-    </article>
-    <article class="card reveal">
-      <div><h3>MindWatch</h3><p>AI-based web application</p></div>
-      <div><ul>
-        <li>ML classification model served through FastAPI and used by a React frontend.</li>
-        <li>Basic RAG pipeline that fetches context before generating LLM responses.</li>
-        <li>End-to-end data preparation and model integration.</li>
-      </ul>
-      <div class="tags"><span>Python</span><span>FastAPI</span><span>REST API</span><span>RAG</span><span>React.js</span></div>
-      <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">View GitHub</a>
-    </div>
-    </article>
-    <article class="card reveal">
-      <div><h3>Krishna Kirana Stores</h3><p>Full-stack retail platform</p></div>
-      <div><ul>
-        <li>Working web app for a local grocery store with a React frontend and REST API backend.</li>
-        <li>JWT authentication for admin and store operations.</li>
-        <li>Normalized MySQL schemas for products, orders and users.</li>
-      </ul>
-      <div class="tags"><span>React.js</span><span>REST API</span><span>JWT Auth</span><span>MySQL</span></div>
-      <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">View GitHub</a>
-    </div>
-    </article>
-  </div>
-</section>
-
-<section>
-  <h2>Education</h2>
-  <div class="box reveal"><h3>Master of Computer Application</h3><p>Vellore Institute of Technology, 2025–2027, CGPA 8.02</p></div>
-  <div class="box reveal"><h3>Bachelor of Computer Application</h3><p>SEMCOM, Charotar Vidyamandal University, 2022–2025, CGPA 9.26</p></div>
-</section>
-
-<section id="contact">
-  <h2>Let's connect</h2>
-  <div class="talk">
-    <div>
-      <p>Open to conversations about AI/ML and full-stack work.</p>
-      <div class="tile row"><span><b>Email</b><br>kp602552@gmail.com</span><button type="button" id="copy">Copy</button></div>
-      <div class="tile row"><span><b>GitHub</b><br>Krishna-0510</span><a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">Visit ↗</a></div>
-      <div class="tile row"><span><b>LinkedIn</b><br>krishna-prajapati</span><a href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank" rel="noopener">Visit ↗</a></div>
-    </div>
-    <form class="tile" id="msg">
-      <h3>Send a message</h3>
-      <label>Your name<input name="who" required></label>
-      <label>Subject<input name="subject" required></label>
-      <label>Message<textarea name="body" rows="4" required></textarea></label>
-      <button class="btn">Open in email app</button>
-    </form>
-  </div>
-</section>
-
-<footer>© 2026 Krishna Prajapati. Click empty space to launch a ship.</footer>
-
-<script>
-let starColor = '#14206b55';
-
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const c = document.getElementById('sky'), x = c.getContext('2d');
-let stars = [], meteors = [], ships = [];
-function size(){
-  c.width = innerWidth; c.height = innerHeight;
-  stars = Array.from({length: Math.min(220, innerWidth/5)}, () => ({x:Math.random()*c.width, y:Math.random()*c.height, r:Math.random()*1.6+.2, s:Math.random()*.4+.05}));
+$css = @'
+/* new navbar */
+html{scroll-padding-top:80px}
+#topnav{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;min-height:76px;border:0;
+  padding:8px max(24px,calc((100% - 1300px)/2))}
+#topnav a{font-family:Inter,Arial,sans-serif;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+#topnav .logo{margin:0;font:700 26px Oswald,Impact,sans-serif;letter-spacing:.03em;color:var(--paper)}
+.logo i{display:inline-block;width:9px;height:9px;margin-left:10px;border-radius:50%;background:#ff3b30}
+#topnav #menu{display:flex;flex:1;justify-content:center;gap:28px;width:auto;margin:0;padding:0}
+#topnav #menu a{margin:0;padding:6px 0;border:0;border-bottom:2px solid transparent;
+  font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+#topnav #menu a:hover,#topnav #menu a.active{color:var(--paper)}
+#topnav #menu a.active{border-bottom-color:#ff3b30}
+#topnav #theme{position:static;transform:none;order:0;margin:0}
+#topnav .talk-btn{padding:12px 22px;border-radius:4px;background:#0a0a0a;color:#fff;
+  font-size:14px;font-weight:800;letter-spacing:.05em}
+:root[data-theme="dark"] #topnav .talk-btn{background:#fff;color:#0a0a0a}
+@media(max-width:1150px){
+  #topnav{flex-wrap:wrap;gap:8px;padding:12px 16px}
+  #topnav .logo{font-size:21px}
+  #topnav .talk-btn{display:none}
+  #topnav #burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;
+    padding:8px;margin-left:auto;order:1;background:none;border:0;cursor:pointer}
+  #burger i{display:block;height:3px;background:var(--paper)}
+  #topnav #theme{order:2}
+  #topnav #menu{display:none;order:3;flex:none;width:100%;flex-direction:column;align-items:flex-start;gap:4px}
+  #topnav #menu.open{display:flex}
 }
-addEventListener('resize', size); size();
 
-// empty strip beside the content, where ships are allowed to fly
-const gutter = () => Math.max(0, (innerWidth-1200)/2) + Math.min(innerWidth,1200)*.08;
-const art = {
-  rocket:'<svg viewBox="0 0 40 70"><path d="M20 0C32 12 31 32 28 48H12C9 32 8 12 20 0Z" style="fill:var(--paper)"/><path d="M12 34L2 56l11-6zM28 34l10 22-11-6z" fill="#ff5a1f"/><circle cx="20" cy="23" r="6" style="fill:var(--ink)"/><path d="M14 51h12l-6 18z" fill="#ffd23f"/></svg>',
-  saucer:'<svg viewBox="0 0 60 36"><path d="M18 18a12 14 0 0 1 24 0z" fill="#ffd23f"/><ellipse cx="30" cy="22" rx="29" ry="9" fill="#ff5a1f"/><path d="M14 22h4M28 25h4M42 22h4" stroke="#f2f4ff" stroke-width="4"/></svg>'
-};
-function launch(right, py, icon){
-  if (still || ships.length > 8) return;
-  const el = document.createElement('div');
-  el.className = 'ship'; el.innerHTML = art[icon];
-  el.dataset.kind = icon;
-  document.body.appendChild(el);
-  ships.push({el, right, y:py, v:.3+Math.random()*.4, t:Math.random()*100});
-}
-['rocket','saucer','rocket','saucer'].forEach((icon,i) => launch(i%2, innerHeight*(i+1)/5, icon));
-addEventListener('click', e => { if (!e.target.closest('a,.card,.box,nav,form,.tile,button')) launch(e.clientX > innerWidth/2, innerHeight, 'rocket'); });
+'@
 
-function frame(){
-  x.clearRect(0,0,c.width,c.height);
-  x.fillStyle = starColor;
-  for (const s of stars){
-    x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
-    if (!still && (s.y += s.s) > c.height) s.y = 0;
+$js = @'
+const navLinks = [...document.querySelectorAll('#menu a')];
+function markActive(){
+  let current = navLinks[0];
+  for (const a of navLinks.slice(1)) {
+    if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= 120) current = a;
   }
-  if (!still && Math.random() < .012) meteors.push({x:Math.random()*c.width, y:0, life:60});
-  x.strokeStyle = '#ff5a1f';
-  meteors = meteors.filter(m => m.life-- > 0);
-  for (const m of meteors){
-    x.globalAlpha = m.life/60;
-    x.beginPath(); x.moveTo(m.x, m.y); x.lineTo(m.x+50, m.y-30); x.stroke();
-    m.x -= 9; m.y += 5.4;
-  }
-  x.globalAlpha = 1;
-  const g = gutter(), size = Math.min(40, g*.65);
-  for (const s of ships){
-    s.t += .01;
-    s.y -= s.v;
-    if (s.y < -60) s.y = innerHeight+40;
-    const room = Math.max(0, g-size*1.3);
-    const off = room*(.5+.4*Math.sin(s.t));
-    const px = s.right ? document.documentElement.clientWidth-off-size*1.3 : off;
-    const angle = s.el.dataset.kind === 'rocket' ? 0 : Math.sin(s.t*3)*8;
-    s.el.style.width = size+'px';
-    s.el.style.transform = `translate(${px}px,${s.y}px) rotate(${angle}deg)`;
-  }
-  if (!still) requestAnimationFrame(frame);
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = navLinks[navLinks.length - 1];
+  navLinks.forEach(a => a.classList.toggle('active', a === current));
 }
-frame();
+addEventListener('scroll', markActive, {passive:true});
+markActive();
 
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), {threshold:.1});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+'@
 
-const dot = document.getElementById('dot'), log = document.getElementById('log');
-let busy = false;
-const wait = ms => new Promise(r => setTimeout(r, ms));
-async function hop(id){
-  const node = document.getElementById(id), css = getComputedStyle(node);
-  dot.style.left = css.left; dot.style.top = css.top;
-  await wait(900);
-  node.classList.add('hit'); setTimeout(() => node.classList.remove('hit'), 600);
+  $html = $html -replace '(?s)<nav>.*?</nav>', $nav
+  $html = $html.Insert($html.LastIndexOf('</style>'), $css)
+  $html = $html.Insert($html.LastIndexOf('</script>'), $js)
 }
-document.querySelectorAll('[data-pass]').forEach(b => b.onclick = async () => {
-  if (busy) return; busy = true;
-  const pass = b.dataset.pass;
-  dot.style.transition = 'none'; dot.style.left = '12%'; dot.style.top = '50%'; dot.style.opacity = 1;
-  dot.offsetWidth; dot.style.transition = 'left .9s, top .9s';
-  log.textContent = '“Where is my order?” is heading to the safety gate…';
-  await hop('gate'); await wait(500);
-  await hop(pass ? 'small' : 'big');
-  log.textContent = pass ? 'Demo only: an approved, confident adapter lets the small model answer.' : 'No adapter is approved yet, so the large model answers.';
-  dot.style.opacity = 0; busy = false;
-});
-const steps = document.querySelectorAll('.mission .steps span');
-let k = 0;
-if (!still) setInterval(() => { steps.forEach((el,i) => el.classList.toggle('on', i === k)); k = (k+1) % steps.length; }, 900);
 
-if (still) document.querySelector('.logo svg').pauseAnimations();
+# 3. Old orbit-logo line: it would stop the page script when reduced motion is on
+$html = $html.Replace("if (still) document.querySelector('.logo svg').pauseAnimations();", "")
 
-document.getElementById('copy').onclick = async e => {
-  try { await navigator.clipboard.writeText('kp602552@gmail.com'); e.target.textContent = 'Copied'; }
-  catch { e.target.textContent = 'Select and copy'; }
-};
-document.getElementById('msg').onsubmit = e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  location.href = 'mailto:kp602552@gmail.com?subject=' + encodeURIComponent(f.get('subject')) +
-    '&body=' + encodeURIComponent(f.get('body') + '\n\nFrom ' + f.get('who'));
-};
-
-const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
-burger.onclick = () => setMenu(!menu.classList.contains('open'));
-menu.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-const themeBtn = document.getElementById('theme');
-function setTheme(t){
-  document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
-  themeBtn.setAttribute('aria-label', 'Switch to ' + themeBtn.textContent.toLowerCase() + ' mode');
-  starColor = t === 'dark' ? '#ffffff' : '#14206b55';
-  if (still) frame();
-}
-themeBtn.onclick = () => {
-  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', t); } catch {}
-  setTheme(t);
-};
-setTheme(document.documentElement.dataset.theme || 'light');
-</script>
-</body>
-</html>
+[IO.File]::WriteAllText($file, $html)
+Write-Host "Done. index.html is updated."
