@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krishna Prajapati | AI/ML Developer</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -91,6 +92,61 @@ h2{border-bottom:2px solid var(--paper)}
 #copy{font:inherit;background:none;border:1px solid var(--paper);color:var(--paper);padding:4px 14px;cursor:pointer}
 label{display:block;margin-top:14px;font-size:15px}
 input,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #14206b44;background:var(--ink);color:var(--paper)}
+/* layout and spacing */
+section{padding-top:56px;padding-bottom:56px}
+h2{font-size:clamp(40px,5vw,60px);margin-bottom:28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center;min-height:100vh;padding-top:100px}
+h1{font-size:clamp(60px,9vw,128px);line-height:1;margin-bottom:24px}
+.hero .role{display:inline-block;background:var(--paper);color:#fff;font:400 18px/1.4 Literata,Georgia,serif;padding:8px 18px;border-left:8px solid var(--orange);margin-bottom:20px}
+.hero .role i{color:#ffd23f}
+.hero p:not(.role){max-width:56ch}
+/* one full-width row per skill group and per project, so nothing is left over */
+.tiles,.work{display:block}
+.tiles .tile{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px 32px;align-items:center;border:0;border-bottom:1px solid #14206b26;background:none;padding:20px 0}
+.tile ul{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.tile li{border:1px solid #14206b33;background:#fff;padding:4px 14px;border-radius:30px}
+.work .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 40px;margin-bottom:20px;padding:28px;border-top:1px solid #14206b26;border-left:6px solid var(--orange)}
+.work .card h3{font-size:36px}
+@media(max-width:750px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .hero .planet{order:-1}
+  .tiles .tile,.work .card{grid-template-columns:1fr}
+}
+nav a.logo{margin-left:-5px}
+#burger{display:none}
+@media(max-width:750px){
+  nav{flex-wrap:wrap}
+  #burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:8px;background:none;border:0;cursor:pointer}
+  #burger i{display:block;height:3px;border-radius:2px;background:var(--paper);transition:transform .25s,opacity .25s}
+  #burger[aria-expanded="true"] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+  #burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+  #burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+  #menu{display:none;width:100%;padding-bottom:8px}
+  #menu.open{display:block}
+  #menu a{display:block;margin:0;padding:12px 0;font-size:26px;border-top:1px solid #8890c055}
+}
+:root{--card:#fff;--line:#14206b26;--muted:#4a5280;--hi:#ffd23f}
+:root[data-theme="dark"]{--ink:#14206b;--paper:#f2f4ff;--sun:#ffd23f;--card:#1d2a7d;--line:#f2f4ff33;--muted:#b9c3ff;--hi:#c2410c}
+body{transition:background-color .3s,color .3s}
+.logo text{fill:var(--paper)}
+.tile,.work .card,.tile li{background:var(--card);border-color:var(--line)}
+.work .card{border-left-color:var(--orange)}
+.tile{border-top-color:var(--orange)}
+.tiles .tile{background:none;border-bottom-color:var(--line)}
+.sky-map polyline{stroke:var(--line)}
+.tags{color:var(--muted)}
+.mission .tags{color:var(--ink)}
+input,textarea{border-color:var(--line)}
+.steps span{border-bottom-color:var(--line)}
+.mission .steps span{border-bottom-color:#8890c066}
+.steps span.on,.mission .steps span.on{border-color:var(--orange)}
+.hero .role{color:var(--ink)}
+.hero .role i{color:var(--hi)}
+#theme{order:3;margin-left:22px;font:700 17px 'Big Shoulders Display',Impact,sans-serif;background:none;color:var(--paper);border:2px solid var(--paper);border-radius:30px;padding:4px 14px;cursor:pointer}
+#menu{margin-left:auto}
+@media(max-width:750px){#theme{order:0;margin:0 8px 0 auto}#menu{order:4;margin:0}}
+html,body{overflow-x:clip}
+.hero .btn{font-size:19px;padding:9px 15px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -106,13 +162,15 @@ input,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px sol
       </g>
     </svg>
   </a>
-  <div><a href="#about">About</a><a href="#skills">Skills</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <button id="theme" type="button"></button>
+  <button id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <div id="menu"><a href="#about">About</a><a href="#skills">Skills</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
 </nav>
 
 <section class="hero">
   <div>
     <h1>Krishna<br>Prajapati</h1>
-    <h3 id="type">Full-Stack Developer</h3>
+    <p class="role">AI/ML <i>and</i> full-stack developer</p>
     <p>MCA student and AI/ML enthusiast building LLM-powered applications, RAG pipelines and machine learning solutions, along with full-stack web apps.</p>
     <a class="btn" href="resume.pdf" download>Download resume</a>
     <a class="btn" href="#projects">View my work</a>
@@ -242,6 +300,8 @@ input,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px sol
 <footer>© 2026 Krishna Prajapati. Click empty space to launch a ship.</footer>
 
 <script>
+let starColor = '#14206b55';
+
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const c = document.getElementById('sky'), x = c.getContext('2d');
 let stars = [], meteors = [], ships = [];
@@ -254,7 +314,7 @@ addEventListener('resize', size); size();
 // empty strip beside the content, where ships are allowed to fly
 const gutter = () => Math.max(0, (innerWidth-1200)/2) + Math.min(innerWidth,1200)*.08;
 const art = {
-  rocket:'<svg viewBox="0 0 40 70"><path d="M20 0C32 12 31 32 28 48H12C9 32 8 12 20 0Z" fill="#14206b"/><path d="M12 34L2 56l11-6zM28 34l10 22-11-6z" fill="#ff5a1f"/><circle cx="20" cy="23" r="6" fill="#fbfbf8"/><path d="M14 51h12l-6 18z" fill="#ffd23f"/></svg>',
+  rocket:'<svg viewBox="0 0 40 70"><path d="M20 0C32 12 31 32 28 48H12C9 32 8 12 20 0Z" style="fill:var(--paper)"/><path d="M12 34L2 56l11-6zM28 34l10 22-11-6z" fill="#ff5a1f"/><circle cx="20" cy="23" r="6" style="fill:var(--ink)"/><path d="M14 51h12l-6 18z" fill="#ffd23f"/></svg>',
   saucer:'<svg viewBox="0 0 60 36"><path d="M18 18a12 14 0 0 1 24 0z" fill="#ffd23f"/><ellipse cx="30" cy="22" rx="29" ry="9" fill="#ff5a1f"/><path d="M14 22h4M28 25h4M42 22h4" stroke="#f2f4ff" stroke-width="4"/></svg>'
 };
 function launch(right, py, icon){
@@ -270,7 +330,7 @@ addEventListener('click', e => { if (!e.target.closest('a,.card,.box,nav,form,.t
 
 function frame(){
   x.clearRect(0,0,c.width,c.height);
-  x.fillStyle = '#14206b55';
+  x.fillStyle = starColor;
   for (const s of stars){
     x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
     if (!still && (s.y += s.s) > c.height) s.y = 0;
@@ -339,6 +399,27 @@ document.getElementById('msg').onsubmit = e => {
   location.href = 'mailto:kp602552@gmail.com?subject=' + encodeURIComponent(f.get('subject')) +
     '&body=' + encodeURIComponent(f.get('body') + '\n\nFrom ' + f.get('who'));
 };
+
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => setMenu(!menu.classList.contains('open'));
+menu.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+const themeBtn = document.getElementById('theme');
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+  themeBtn.setAttribute('aria-label', 'Switch to ' + themeBtn.textContent.toLowerCase() + ' mode');
+  starColor = t === 'dark' ? '#ffffff' : '#14206b55';
+  if (still) frame();
+}
+themeBtn.onclick = () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', t); } catch {}
+  setTheme(t);
+};
+setTheme(document.documentElement.dataset.theme || 'light');
 </script>
 </body>
 </html>
