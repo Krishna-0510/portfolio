@@ -1,1067 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-<title>Krishna Prajapati | Full-Stack Developer </title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishna Prajapati | Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-
-/* ================= GLOBAL ================= */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-body{
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    color:#333;
-    line-height:1.6;
-    overflow-x: hidden;
-}
-
-section{
-    padding:80px 10%;
-    animation: fadeInUp 0.8s ease-out;
-}
-
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-}
-
-@keyframes slideInLeft {
-    from { opacity: 0; transform: translateX(-50px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInRight {
-    from { opacity: 0; transform: translateX(50px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-@keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-}
-
-@keyframes glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(77, 163, 255, 0.3); }
-    50% { box-shadow: 0 0 40px rgba(77, 163, 255, 0.6); }
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.3); }
-}
-
-/* ================= NAVBAR ================= */
-nav{
-    position:fixed;
-    width:100%;
-    top:0;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:15px 10%;
-    box-shadow:0 2px 20px rgba(0,0,0,.1);
-    z-index:1000;
-    transition: all 0.3s ease;
-}
-
-nav.scrolled {
-    padding: 10px 10%;
-    box-shadow: 0 5px 30px rgba(0,0,0,.15);
-    background: rgba(255, 255, 255, 0.98);
-}
-
-nav h2{
-    color:#1f3a5f;
-    font-size: 28px;
-    font-weight: 700;
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: -0.5px;
-}
-
-nav a{
-    margin-left:25px;
-    text-decoration:none;
-    color:#333;
-    font-weight:500;
-    transition: all 0.3s ease;
-    position: relative;
-    font-size: 15px;
-}
-
-nav a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 50%;
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    transition: all 0.3s ease;
-    transform: translateX(-50%);
-}
-
-nav a:hover::after { width: 100%; }
-nav a:hover { color:#4da3ff; }
-
-/* ================= HERO ================= */
-.hero{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    min-height:100vh;
-    padding-top:120px;
-    gap: 50px;
-}
-
-.hero-text{
-    max-width:600px;
-    animation: slideInLeft 1s ease-out;
-}
-
-.hero h1{
-    font-size:56px;
-    color:#1f3a5f;
-    margin-bottom: 10px;
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.2;
-}
-
-.hero h3{ 
-    color:#4da3ff; 
-    margin:10px 0 20px; 
-    font-size: 24px;
-    font-weight: 600;
-}
-
-.hero p{ 
-    margin-bottom:30px; 
-    font-size: 18px; 
-    color: #555;
-    line-height: 1.8;
-}
-
-.btn-group {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.btn{
-    display:inline-block;
-    padding:14px 32px;
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    color:white;
-    border-radius:50px;
-    text-decoration:none;
-    transition: all 0.4s ease;
-    font-weight: 600;
-    box-shadow: 0 5px 15px rgba(77, 163, 255, 0.3);
-    position: relative;
-    overflow: hidden;
-    border: none;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.btn.secondary {
-    background: white;
-    color: #1f3a5f;
-    border: 2px solid #4da3ff;
-}
-
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: rgba(255, 255, 255, 0.2);
-    transition: all 0.4s ease;
-}
-.btn:hover::before { left: 100%; }
-.btn:hover{ transform:translateY(-3px); box-shadow: 0 10px 25px rgba(77, 163, 255, 0.5); }
-
-.btn.secondary:hover {
-    background: #4da3ff;
-    color: white;
-}
-
-.hero-image { animation: slideInRight 1s ease-out; }
-
-.hero img{
-    width:320px; 
-    height: 320px;
-    border-radius:50%;
-    box-shadow: 0 20px 60px rgba(0,0,0,.2);
-    object-fit: cover;
-    border: 5px solid white;
-    animation: float 3s ease-in-out infinite;
-    transition: all 0.3s ease;
-}
-
-.hero img:hover{
-    transform: scale(1.05);
-    box-shadow: 0 25px 70px rgba(77, 163, 255, 0.4);
-}
-
-/* ================= HEADINGS ================= */
-.section-title{
-    text-align:center;
-    margin-bottom:60px;
-    color:#1f3a5f;
-    font-size:42px;
-    font-weight: 700;
-    position: relative;
-    display: inline-block;
-    width: 100%;
-}
-
-.section-title::after {
-    content: '';
-    position: absolute;
-    width: 80px; height: 4px;
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    bottom: -15px; left: 50%;
-    transform: translateX(-50%);
-    border-radius: 2px;
-}
-
-/* ================= ABOUT ================= */
-.about{
-    text-align:center;
-    max-width:900px;
-    margin:auto;
-    font-size: 18px;
-    color: #555;
-    line-height: 1.8;
-    background: white;
-    padding: 50px;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0,0,0,.1);
-    transition: all 0.3s ease;
-    border: 1px solid rgba(77, 163, 255, 0.1);
-}
-.about:hover{ 
-    transform: translateY(-5px); 
-    box-shadow: 0 15px 50px rgba(0,0,0,.15);
-    border-color: rgba(77, 163, 255, 0.3);
-}
-
-/* ================= SKILLS ================= */
-.skills-container {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.skills-category {
-    margin-bottom: 50px;
-}
-
-.skills-category h3 {
-    color: #1f3a5f;
-    font-size: 20px;
-    margin-bottom: 20px;
-    font-weight: 600;
-}
-
-.skills-grid{ 
-    display:flex; 
-    flex-wrap:wrap; 
-    justify-content:center; 
-    gap:15px;
-}
-
-.skill{
-    background: linear-gradient(135deg, #1f3a5f, #2d4a6f);
-    color:white;
-    padding:12px 28px;
-    border-radius:50px;
-    transition: all 0.3s ease;
-    font-weight: 600;
-    box-shadow: 0 5px 15px rgba(31, 58, 95, 0.3);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    font-size: 14px;
-}
-
-.skill::before {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 0; height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    transform: translate(-50%, -50%);
-    transition: width 0.4s ease, height 0.4s ease;
-}
-.skill:hover::before { width: 300px; height: 300px; }
-.skill:hover{
-    background: linear-gradient(135deg, #4da3ff, #66b3ff);
-    transform:translateY(-5px) scale(1.05);
-    box-shadow: 0 10px 25px rgba(77, 163, 255, 0.4);
-}
-
-/* ================= PROJECTS ================= */
-.projects-grid{
-    display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap:35px;
-    align-items: stretch;
-}
-
-.project-card.featured {
-    grid-column: 1 / -1;
-}
-
-.project-card{
-    background: white;
-    padding: 0;
-    border-radius:20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.1);
-    transition: all 0.4s ease;
-    overflow: hidden;
-    position: relative;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid rgba(77, 163, 255, 0.1);
-}
-
-.project-header{
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    padding: 30px 25px;
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.project-header::before {
-    content: '';
-    position: absolute;
-    top: -50%; right: -50%;
-    width: 200%; height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    animation: rotate 20s linear infinite;
-}
-
-.project-header h4{
-    font-size: 22px;
-    margin-bottom: 0;
-    position: relative;
-    z-index: 1;
-    font-weight: 700;
-}
-
-.project-body{
-    padding: 30px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.project-body p{
-    color: #555;
-    margin-bottom: 20px;
-    line-height: 1.7;
-    font-size: 15px;
-    flex-grow: 1;
-}
-
-.project-links {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-.project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #4da3ff;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    padding: 6px 12px;
-    border: 1px solid #4da3ff;
-    border-radius: 20px;
-}
-
-.project-link:hover {
-    background: #4da3ff;
-    color: white;
-    transform: translateY(-2px);
-}
-
-.tech-stack{ 
-    display: flex; 
-    flex-wrap: wrap; 
-    gap: 8px; 
-    margin-top: auto;
-}
-
-.tech-tag{
-    background: linear-gradient(135deg, #e8f4ff, #d4e9ff);
-    color: #1f3a5f;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    border: 1px solid #4da3ff;
-    transition: all 0.3s ease;
-}
-.tech-tag:hover{
-    background: linear-gradient(135deg, #4da3ff, #66b3ff);
-    color: white;
-    transform: translateY(-2px);
-}
-
-.project-card:hover{
-    transform:translateY(-10px);
-    box-shadow: 0 20px 50px rgba(77, 163, 255, 0.3);
-}
-
-.project-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 100%; height: 4px;
-    background: linear-gradient(90deg, #1f3a5f, #4da3ff, #1f3a5f);
-    background-size: 200% 100%;
-    animation: shimmer 3s linear infinite;
-}
-
-/* ================= FEATURED / ML PROJECT CARD ================= */
-.project-card.featured {
-    grid-column: span 1;
-    border: 2px solid transparent;
-    background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, #7c3aed, #4da3ff, #06b6d4) border-box;
-    box-shadow: 0 15px 40px rgba(124, 58, 237, 0.2);
-}
-
-.project-card.featured .project-header {
-    background: linear-gradient(135deg, #4c1d95, #7c3aed, #2563eb);
-}
-
-.project-card.featured::after {
-    background: linear-gradient(90deg, #7c3aed, #4da3ff, #06b6d4, #7c3aed);
-    background-size: 300% 100%;
-    animation: shimmer 2s linear infinite;
-    height: 5px;
-}
-
-.project-card.featured:hover {
-    box-shadow: 0 25px 60px rgba(124, 58, 237, 0.35);
-    transform: translateY(-12px);
-}
-
-.featured-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,0.2);
-    border: 1px solid rgba(255,255,255,0.35);
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-    backdrop-filter: blur(6px);
-    width: fit-content;
-    position: relative;
-    z-index: 1;
-}
-
-.featured-badge::before {
-    content: '✦';
-    font-size: 10px;
-    animation: pulse 1.5s ease-in-out infinite;
-}
-
-.project-card.featured .tech-tag {
-    background: linear-gradient(135deg, #ede9fe, #ddd6fe);
-    color: #4c1d95;
-    border-color: #7c3aed;
-}
-
-.project-card.featured .tech-tag:hover {
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
-    color: white;
-}
-
-.ml-highlight {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
-    border: 1px solid #c4b5fd;
-    border-radius: 12px;
-    padding: 10px 15px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    color: #4c1d95;
-    font-weight: 600;
-}
-
-.ml-highlight span {
-    font-size: 18px;
-}
-
-/* FULLSTACK HIGHLIGHT */
-.fullstack-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    border: 1px solid #fcd34d;
-    color: #78350f;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-    width: fit-content;
-    position: relative;
-    z-index: 1;
-}
-
-.fullstack-badge::before {
-    content: '⚡';
-    font-size: 10px;
-    animation: pulse 1.5s ease-in-out infinite;
-}
-
-.fullstack-highlight {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, #fffbeb, #fef3c7);
-    border: 1px solid #fcd34d;
-    border-radius: 12px;
-    padding: 10px 15px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    color: #78350f;
-    font-weight: 600;
-}
-
-.fullstack-highlight span {
-    font-size: 18px;
-}
-
-/* ================= EDUCATION ================= */
-.timeline{ 
-    max-width:700px; 
-    margin:auto;
-}
-
-.timeline-item{
-    background: white;
-    padding:30px;
-    margin-bottom:25px;
-    border-left:6px solid #4da3ff;
-    border-radius:15px;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 20px rgba(0,0,0,.08);
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(77, 163, 255, 0.1);
-}
-
-.timeline-item h4 {
-    color: #1f3a5f;
-    font-size: 18px;
-    margin-bottom: 8px;
-    font-weight: 700;
-}
-
-.timeline-item p {
-    color: #666;
-    font-size: 15px;
-    margin-bottom: 5px;
-}
-
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -6px; top: 0;
-    width: 6px; height: 0;
-    background: linear-gradient(180deg, #4da3ff, #1f3a5f);
-    transition: height 0.4s ease;
-}
-
-.timeline-item:hover::before { height: 100%; }
-.timeline-item:hover{
-    transform:translateX(10px);
-    box-shadow: 0 8px 30px rgba(77, 163, 255, 0.2);
-    background: linear-gradient(135deg, #ffffff, #f8fbff);
-}
-
-/* ================= CONTACT ================= */
-.contact{
-    text-align:center;
-    background: white;
-    padding: 60px;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0,0,0,.1);
-    max-width: 700px;
-    margin: auto;
-    border: 1px solid rgba(77, 163, 255, 0.1);
-}
-
-.contact p{ 
-    margin: 20px 0; 
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.contact a{
-    color:#4da3ff;
-    font-weight:600;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    position: relative;
-}
-
-.contact a::after {
-    content: '';
-    position: absolute;
-    width: 0; height: 2px;
-    bottom: -2px; left: 0;
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    transition: width 0.3s ease;
-}
-.contact a:hover::after { width: 100%; }
-.contact a:hover { color:#1f3a5f; }
-
-.social-links {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    margin-top: 30px;
-}
-
-.social-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #1f3a5f, #4da3ff);
-    color: white;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 20px;
-}
-
-.social-icon:hover {
-    transform: translateY(-5px) scale(1.1);
-    box-shadow: 0 10px 25px rgba(77, 163, 255, 0.4);
-}
-
-/* ================= FOOTER ================= */
-footer{
-    background: linear-gradient(135deg, #1f3a5f, #2d4a6f);
-    color:white;
-    text-align:center;
-    padding:30px;
-    font-size: 16px;
-    margin-top: 40px;
-}
-
-/* ================= SCROLL ANIMATIONS ================= */
-.fade-in{
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease;
-}
-.fade-in.visible{ opacity: 1; transform: translateY(0); }
-
-/* ================= RESPONSIVE ================= */
-@media(max-width:900px){
-    .hero{ flex-direction:column-reverse; text-align:center; }
-    .hero img{ margin-bottom:30px; width: 250px; height: 250px; }
-    .hero h1{ font-size: 42px; }
-    .section-title{ font-size: 32px; }
-    section{ padding: 60px 5%; }
-    nav{ padding: 15px 5%; }
-    nav a { margin-left: 15px; }
-    .projects-grid{ grid-template-columns: 1fr; }
-    .project-card.featured { grid-column: 1 / -1; }
-    .btn-group { flex-direction: column; }
-    .btn { width: 100%; }
-}
-
-@media(max-width:600px){
-    .hero h1{ font-size: 36px; }
-    .hero h3{ font-size: 20px; }
-    nav h2{ font-size: 22px; }
-    nav a{ margin-left: 12px; font-size: 13px; }
-    .section-title { font-size: 28px; }
-    .contact { padding: 40px 20px; }
-    section { padding: 60px 5%; }
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(ellipse at 20% 10%,#2a1660,transparent 55%),radial-gradient(ellipse at 90% 60%,#08384f,transparent 50%),#070918;background-attachment:fixed;color:#dfe6ff;font:400 16px/1.7 'Exo 2',sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Orbitron,sans-serif;line-height:1.3}
+a{color:#6fe7ff;text-decoration:none}
+a:focus-visible{outline:2px solid #ffc857;outline-offset:3px}
+#sky{position:fixed;inset:0;z-index:-1}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;padding:14px 8%;background:#070918cc;backdrop-filter:blur(8px);z-index:10}
+nav a{margin-left:18px;color:#dfe6ff}
+section{padding:80px 8%;max-width:1200px;margin:auto}
+h2{text-align:center;font-size:clamp(26px,4vw,38px);margin-bottom:44px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:50px;flex-wrap:wrap-reverse}
+.hero>div:first-child{flex:1 1 340px}
+h1{font-size:clamp(34px,6vw,60px)}
+.hero h3{color:#ffc857;margin:12px 0}
+.btn{display:inline-block;margin:22px 12px 0 0;padding:12px 28px;border:1px solid #6fe7ff;border-radius:40px;transition:.3s}
+.btn:hover{background:#6fe7ff;color:#070918;box-shadow:0 0 28px #6fe7ff}
+.planet{position:relative;width:300px;height:300px;margin:auto}
+.planet img,.core{position:absolute;inset:30px;width:240px;height:240px;border-radius:50%;object-fit:cover;box-shadow:0 0 60px #7b5cff}
+.core{background:radial-gradient(circle at 30% 30%,#a78bfa,#2a1660 70%)}
+.orbit{position:absolute;inset:0;border:1px dashed #6fe7ff66;border-radius:50%;animation:spin 12s linear infinite}
+.orbit::after{content:'🛰️';position:absolute;top:-14px;left:50%;font-size:28px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.box,.card{background:#121636cc;border:1px solid #39407a;border-radius:18px;padding:28px}
+.skills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.skills span,.tags span{border:1px solid #7b5cff;border-radius:30px;padding:6px 16px;background:#1b1650}
+.skills span{animation:bob 4s ease-in-out infinite}
+.skills span:nth-child(3n){animation-delay:-1.3s}
+.skills span:nth-child(3n+1){animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.card{display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .3s}
+.card:hover{box-shadow:0 0 36px #7b5cff99;border-color:#6fe7ff}
+.card .icon{font-size:44px}
+.card h3{font-size:19px}
+.card ul{padding-left:18px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.box{max-width:750px;margin:0 auto 18px;text-align:center}
+.reveal{opacity:0;translate:0 50px;transition:opacity .7s,translate .7s}
+.reveal.on{opacity:1;translate:0 0}
+.ship{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font-size:40px;will-change:transform}
+footer{text-align:center;padding:30px;border-top:1px solid #39407a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.ship{display:none}}
+.mission{border:1px solid #ffc85788;border-radius:28px;padding:30px;background:#0c0f2bdd;text-align:center}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5cffb1;margin-right:8px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.radar{position:relative;height:300px;max-width:700px;margin:24px auto}
+.node{position:absolute;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:grid;place-content:center;font-size:13px;line-height:1.3;border:2px solid #6fe7ff;background:#121636;z-index:1;transition:box-shadow .3s}
+.node.hit{box-shadow:0 0 40px 8px #ffc857}
+.node b{font-size:26px}
+#q{left:12%;top:50%}#gate{left:50%;top:50%;border-color:#ffc857;border-style:dashed}#small{left:86%;top:18%}#big{left:86%;top:82%;border-color:#7b5cff}
+#dot{position:absolute;left:12%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ffc857;box-shadow:0 0 18px 6px #ffc857;z-index:2;opacity:0}
+.mission .btn{background:none;color:#6fe7ff;font:inherit;cursor:pointer;margin-top:0}
+.mission .btn:hover{color:#070918;background:#6fe7ff}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;font-size:13px}
+.steps span{border:1px solid #39407a;border-radius:20px;padding:4px 14px;transition:.3s}
+.steps span.on{background:#ffc857;color:#070918}
 </style>
 </head>
-
 <body>
+<canvas id="sky"></canvas>
 
-<!-- NAVBAR -->
-<nav id="navbar">
-    <h2>🚀 Krishna</h2>
-    <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </div>
+<nav>
+  <span class="logo">🚀 Krishna</span>
+  <div><a href="#about">About</a><a href="#skills">Skills</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
 </nav>
 
-
-<!-- HERO -->
 <section class="hero">
-    <div class="hero-text">
-        <h1>Hi, I'm Krishna 👋</h1>
-        <h3>Full-Stack Developer</h3>
-        <p>
-            MCA student passionate about building scalable web applications,
-            crafting seamless user experiences, and deploying production-ready solutions.
-            Specializing in MERN stack, cloud deployment, and intelligent systems.
-        </p>
-        <div class="btn-group">
-            <a href="resume.pdf" download class="btn">📥 Download Resume</a>
-            <a href="#projects" class="btn secondary">👨‍💻 View My Work</a>
-        </div>
-    </div>
-    <div class="hero-image">
-        <img src="f1.jpg" alt="Krishna Prajapati">
-    </div>
+  <div>
+    <h1>Hi, I'm Krishna 👋</h1>
+    <h3 id="type">Full-Stack Developer</h3>
+    <p>MCA student and AI enthusiast building LLM-powered applications, RAG pipelines and machine learning solutions, along with full-stack web apps.</p>
+    <a class="btn" href="resume.pdf" download>Download resume</a>
+    <a class="btn" href="#projects">View my work</a>
+    <a class="btn" href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="planet">
+    <div class="core"></div>
+    <img src="f1.jpg" alt="Krishna Prajapati" onerror="this.remove()">
+    <div class="orbit"></div>
+  </div>
 </section>
 
-
-<!-- ABOUT -->
 <section id="about">
-    <h2 class="section-title">About Me</h2>
-    <div class="about fade-in">
-        <p>I'm a dedicated developer with a strong foundation in full-stack web development and machine learning. 
-        With expertise in MERN stack, .NET, and cloud deployment platforms like Vercel and Firebase, 
-        I build end-to-end solutions from concept to production. I'm passionate about leveraging modern technologies 
-        to solve real-world problems and continuously staying at the forefront of web development innovation.</p>
-    </div>
+  <h2>About me</h2>
+  <p class="box reveal">I'm a dedicated developer with a strong foundation in full-stack web development and machine learning. With expertise in MERN stack, .NET, and cloud deployment platforms like Vercel and Firebase, I build end-to-end solutions from concept to production. I'm passionate about leveraging modern technologies to solve real-world problems.</p>
 </section>
 
-
-<!-- SKILLS -->
 <section id="skills">
-    <h2 class="section-title">Skills</h2>
-    <div class="skills-container">
-        <div class="skills-category">
-            <h3>🎨 Frontend</h3>
-            <div class="skills-grid">
-                <div class="skill fade-in">HTML5/CSS3</div>
-                <div class="skill fade-in">JavaScript</div>
-                <div class="skill fade-in">React.js</div>
-                <div class="skill fade-in">Responsive Design</div>
-                <div class="skill fade-in">Bootstrap</div>
-            </div>
-        </div>
-
-        <div class="skills-category">
-            <h3>🔧 Backend</h3>
-            <div class="skills-grid">
-                <div class="skill fade-in">Node.js</div>
-                <div class="skill fade-in">Express.js</div>
-                <div class="skill fade-in">.NET</div>
-                <div class="skill fade-in">Python</div>
-                <div class="skill fade-in">Java</div>
-                <div class="skill fade-in">Flask</div>
-            </div>
-        </div>
-
-        <div class="skills-category">
-            <h3>💾 Database & Cloud</h3>
-            <div class="skills-grid">
-                <div class="skill fade-in">MongoDB</div>
-                <div class="skill fade-in">MySQL</div>
-                <div class="skill fade-in">Firebase</div>
-                <div class="skill fade-in">Vercel</div>
-                <div class="skill fade-in">REST APIs</div>
-            </div>
-        </div>
-
-        <div class="skills-category">
-            <h3>🤖 Specializations</h3>
-            <div class="skills-grid">
-                <div class="skill fade-in">Machine Learning</div>
-                <div class="skill fade-in">Data Structures</div>
-                <div class="skill fade-in">C++</div>
-                <div class="skill fade-in">Scikit-learn</div>
-                <div class="skill fade-in">Streamlit</div>
-            </div>
-        </div>
-    </div>
+  <h2>Skills</h2>
+  <div class="skills reveal">
+    <span>HTML5/CSS3</span><span>JavaScript</span><span>React.js</span><span>Responsive Design</span><span>Bootstrap</span><span>Node.js</span><span>Express.js</span><span>.NET</span><span>Python</span><span>Java</span><span>Flask</span><span>MongoDB</span><span>MySQL</span><span>Firebase</span><span>Vercel</span><span>REST APIs</span><span>Machine Learning</span><span>Data Structures</span><span>C++</span><span>Scikit-learn</span><span>Streamlit</span>
+  </div>
 </section>
 
+<section id="now">
+  <h2>Currently building</h2>
+  <div class="mission reveal">
+    <h3><span class="live"></span>AutoDistill</h3>
+    <p>My MCA capstone: a self-improving platform that cuts LLM costs by finding which queries a small model can safely handle, training it, rolling it out gradually and watching for drift.</p>
+    <div class="radar" aria-hidden="true">
+      <div class="node" id="q"><b>💬</b>Query</div>
+      <div class="node" id="gate"><b>🛡️</b>Safety gate</div>
+      <div class="node" id="small"><b>🌙</b>Small model</div>
+      <div class="node" id="big"><b>🪐</b>Large model</div>
+      <div id="dot"></div>
+    </div>
+    <button class="btn" data-pass="">Send a query (today)</button>
+    <button class="btn" data-pass="1">Demo: adapter approved</button>
+    <p id="log" aria-live="polite">Press a button to watch a query travel.</p>
+    <div class="steps"><span>Log</span><span>Cluster</span><span>Teach</span><span>Train (QLoRA)</span><span>Gate</span><span>Canary</span><span>Monitor drift</span></div>
+    <p><strong>Progress so far:</strong> the safety gate rejected both tested adapters because the AI judge failed calibration against human labels. Rollback and drift handling are demonstrated in simulation, with a 61.9% cost saving on synthetic traffic at assumed prices.</p>
+    <div class="tags" style="justify-content:center;margin-top:14px"><span>Qwen2.5</span><span>QLoRA</span><span>PyTorch</span><span>FastAPI</span><span>Ollama</span><span>scikit-learn</span></div>
+  </div>
+</section>
 
-<!-- PROJECTS -->
 <section id="projects">
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="projects-grid">
-
-        <!-- BUSINESS WEBSITE — FEATURED FULLSTACK -->
-        <div class="project-card featured fade-in">
-            <div class="project-header">
-                <div class="fullstack-badge">⚡ Fullstack MERN</div>
-                <h4>💼 Professional Service Platform</h4>
-            </div>
-            <div class="project-body">
-                <div class="fullstack-highlight">
-                    <span>🌐</span>
-                    Enterprise-grade solution with Vercel deployment
-                </div>
-                <p>A production-ready full-stack platform designed for service-based businesses to showcase expertise, manage client inquiries, and streamline service delivery. Built with React for an intuitive user interface, Node.js/Express backend for robust API management, and MongoDB for scalable data persistence. Features include service portfolio management, client dashboard, appointment booking system, payment integration, and analytics. Deployed on Vercel with global CDN for optimal performance and reliability.</p>
-                <div class="project-links">
-                    
-                    <a href="https://github.com/Krishna-0510/personal-project.git" class="project-link"><i class="fas fa-code"></i> GitHub</a>
-                </div>
-                <div class="tech-stack">
-                    <span class="tech-tag">React.js</span>
-                    <span class="tech-tag">Node.js</span>
-                    <span class="tech-tag">Express</span>
-                    <span class="tech-tag">MongoDB</span>
-                    <span class="tech-tag">Firebase Auth</span>
-                    <span class="tech-tag">Vercel</span>
-                    <span class="tech-tag">Tailwind CSS</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- MENTAL HEALTH — FEATURED -->
-        <div class="project-card featured fade-in">
-            <div class="project-header">
-                <div class="featured-badge">✦ AI-Powered</div>
-                <h4>🧠 Mental Health Prediction System</h4>
-            </div>
-            <div class="project-body">
-                <div class="ml-highlight">
-                    <span>🤖</span>
-                    ML-powered prediction with real-time Firebase sync
-                </div>
-                <p>An intelligent mental health assessment platform that leverages machine learning algorithms to analyze user responses and predict mental health conditions. Features an interactive Streamlit dashboard for data visualization, a Flask REST API backend, and Firebase for secure real-time data storage and user authentication. Provides personalized insights, risk-level indicators, and resource recommendations based on prediction results.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">Machine Learning(RAG)</span>
-                    <span class="tech-tag">Flask</span>
-                    <span class="tech-tag">Streamlit</span>
-                    <span class="tech-tag">Firebase</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card fade-in">
-            <div class="project-header">
-                <h4>🏠 Home Service Management System</h4>
-            </div>
-            <div class="project-body">
-                <p>A comprehensive service booking platform featuring customer and admin dashboards, real-time booking management, service provider allocation, and automated scheduling. Includes payment integration and rating system for quality assurance.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">.NET</span>
-                    <span class="tech-tag">C#</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">JavaScript</span>
-                    <span class="tech-tag">Bootstrap</span>
-                </div>
-            </div>
-        </div>
-
-        
-
-        <div class="project-card fade-in">
-            <div class="project-header">
-                <h4>🎉 Event Management System</h4>
-            </div>
-            <div class="project-body">
-                <p>End-to-end event planning and execution platform managing bookings, vendor coordination, and logistics. Includes venue management, guest list handling, budget tracking, timeline scheduling, and vendor communication tools for seamless event execution.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">.NET</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">JavaScript</span>
-                    <span class="tech-tag">HTML / CSS</span>
-                    <span class="tech-tag">Email Integration (SMTP)</span>
-                </div>
-            </div>
-        </div>
-        <div class="project-card fade-in">
-            <div class="project-header">
-                <h4>🚗 Car Rental System</h4>
-            </div>
-            <div class="project-body">
-                <p>Full-featured vehicle booking and management system with advanced reporting capabilities. Features include vehicle availability tracking, crystal Reports , reservation management, customer profiles, invoice generation, and analytics dashboard for business insights.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">.NET</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">C#</span>
-                    <span class="tech-tag"></span>
-                    <span class="tech-tag">AJAX</span>
-                </div>
-            </div>
-        </div>
-        <div class="project-card fade-in">
-            <div class="project-header">
-                <h4>💬 Multiuser Chat App</h4>
-            </div>
-            <div class="project-body">
-                <p>Real-time messaging application supporting multiple concurrent users with socket-based communication. Features include group chats, private messaging, user authentication, message history storage, online status indicators, and file sharing capabilities.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">Java</span>
-                    <span class="tech-tag">Socket Programming</span>
-                    <span class="tech-tag">JDBC</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">Swing GUI</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
+  <h2>Featured projects</h2>
+  <div class="grid">
+    <article class="card reveal">
+      <div class="icon">🛕</div>
+      <h3>YatraVerse AI</h3>
+      <p>AI-powered travel app for Indian heritage</p>
+      <ul>
+        <li>Kotlin Android app with login, destination browsing and an “Ask Yatra” chat covering 9 monuments, backed by Spring Boot, JWT and PostgreSQL.</li>
+        <li>RAG pipeline with 55 chunks, BGE-M3 embeddings and pgvector search.</li>
+        <li>A self-hosted Qwen3 4B model answers from retrieved context and says “I don’t know” to off-topic questions.</li>
+      </ul>
+      <div class="tags"><span>Kotlin</span><span>Spring Boot</span><span>FastAPI</span><span>RAG</span><span>pgvector</span><span>Ollama</span></div>
+      <a href="https://github.com/Krishna-0510/yatraverse" target="_blank" rel="noopener">View code</a>
+    </article>
+    <article class="card reveal">
+      <div class="icon">🧠</div>
+      <h3>MindWatch</h3>
+      <p>AI-based web application</p>
+      <ul>
+        <li>ML classification model served through FastAPI and used by a React frontend.</li>
+        <li>Basic RAG pipeline that fetches context before generating LLM responses.</li>
+        <li>End-to-end data preparation and model integration.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>REST API</span><span>RAG</span><span>React.js</span></div>
+      <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">View GitHub</a>
+    </article>
+    <article class="card reveal">
+      <div class="icon">🛒</div>
+      <h3>Krishna Kirana Stores</h3>
+      <p>Full-stack retail platform</p>
+      <ul>
+        <li>Working web app for a local grocery store with a React frontend and REST API backend.</li>
+        <li>JWT authentication for admin and store operations.</li>
+        <li>Normalized MySQL schemas for products, orders and users.</li>
+      </ul>
+      <div class="tags"><span>React.js</span><span>REST API</span><span>JWT Auth</span><span>MySQL</span></div>
+      <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">View GitHub</a>
+    </article>
+  </div>
 </section>
 
-
-<!-- EDUCATION -->
 <section>
-    <h2 class="section-title">Education</h2>
-    <div class="timeline">
-        <div class="timeline-item fade-in">
-            <h4>Bachelor of Computer Applications (BCA)</h4>
-            <p>MCA Student | GPA: 9.26 | 2022–2025</p>
-        </div>
-        <div class="timeline-item fade-in">
-            <h4>Higher Secondary Certificate (HSC)</h4>
-            <p>Percentage: 61.4%</p>
-        </div>
-        <div class="timeline-item fade-in">
-            <h4>Secondary School Certificate (SSC)</h4>
-            <p>Percentage: 62%</p>
-        </div>
-    </div>
+  <h2>Education</h2>
+  <div class="box reveal"><h3>Master of Computer Application</h3><p>VIT Bhopal, 2025–2027, CGPA 8.02</p></div>
+  <div class="box reveal"><h3>Bachelor of Computer Application</h3><p>SEMCOM, Charotar Vidyamandal University, 2022–2025, CGPA 9.26</p></div>
 </section>
 
-
-<!-- CONTACT -->
-<section id="contact" class="contact fade-in">
-    <h2 class="section-title">Let's Connect</h2>
-
-    <p>
-        📧 <a href="mailto:kp602552@gmail.com">kp602552@gmail.com</a>
-    </p>
-
-    <p>
-        💻 <a href="https://github.com/Krishna-0510" target="_blank">github.com/Krishna-0510</a>
-    </p>
-
-    <p>
-        🔗 <a href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank">linkedin.com/in/krishna-prajapati</a>
-    </p>
-
-    <div class="social-links">
-        <a href="https://github.com/Krishna-0510" target="_blank" class="social-icon" title="GitHub">
-            <i class="fab fa-github"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank" class="social-icon" title="LinkedIn">
-            <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="mailto:krishnaprajapati051020@gmail.com" class="social-icon" title="Email">
-            <i class="fas fa-envelope"></i>
-        </a>
-    </div>
+<section id="contact">
+  <h2>Let's connect</h2>
+  <div class="box reveal">
+    <p>📧 <a href="mailto:kp602552@gmail.com">kp602552@gmail.com</a></p>
+    <p>💻 <a href="https://github.com/Krishna-0510" target="_blank" rel="noopener">github.com/Krishna-0510</a></p>
+    <p>🔗 <a href="https://www.linkedin.com/in/krishna-prajapati-781481343/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
 </section>
 
-
-<footer>
-    <p>© 2026 Krishna Prajapati | Full-Stack Developer | Crafted with passion 💻</p>
-</footer>
+<footer>© 2026 Krishna Prajapati. Click empty space to launch a ship 🚀</footer>
 
 <script>
-// Navbar scroll effect
-window.addEventListener('scroll', function() {
-    const navbar = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c = document.getElementById('sky'), x = c.getContext('2d');
+let stars = [], meteors = [], ships = [];
+function size(){
+  c.width = innerWidth; c.height = innerHeight;
+  stars = Array.from({length: Math.min(220, innerWidth/5)}, () => ({x:Math.random()*c.width, y:Math.random()*c.height, r:Math.random()*1.6+.2, s:Math.random()*.4+.05}));
+}
+addEventListener('resize', size); size();
+
+// empty strip beside the content, where ships are allowed to fly
+const gutter = () => Math.max(0, (innerWidth-1200)/2) + Math.min(innerWidth,1200)*.08;
+function launch(right, py, icon){
+  if (still || ships.length > 8) return;
+  const el = document.createElement('div');
+  el.className = 'ship'; el.textContent = icon;
+  document.body.appendChild(el);
+  ships.push({el, right, y:py, v:.3+Math.random()*.4, t:Math.random()*100});
+}
+['🚀','🛸','🚀','🛸'].forEach((icon,i) => launch(i%2, innerHeight*(i+1)/5, icon));
+addEventListener('click', e => { if (!e.target.closest('a,.card,.box,nav')) launch(e.clientX > innerWidth/2, innerHeight, '🚀'); });
+
+function frame(){
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle = '#fff';
+  for (const s of stars){
+    x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
+    if (!still && (s.y += s.s) > c.height) s.y = 0;
+  }
+  if (!still && Math.random() < .012) meteors.push({x:Math.random()*c.width, y:0, life:60});
+  x.strokeStyle = '#6fe7ff';
+  meteors = meteors.filter(m => m.life-- > 0);
+  for (const m of meteors){
+    x.globalAlpha = m.life/60;
+    x.beginPath(); x.moveTo(m.x, m.y); x.lineTo(m.x+50, m.y-30); x.stroke();
+    m.x -= 9; m.y += 5.4;
+  }
+  x.globalAlpha = 1;
+  const g = gutter(), size = Math.min(40, g*.65);
+  for (const s of ships){
+    s.t += .01;
+    s.y -= s.v;
+    if (s.y < -60) s.y = innerHeight+40;
+    const room = Math.max(0, g-size*1.3);
+    const off = room*(.5+.4*Math.sin(s.t));
+    const px = s.right ? document.documentElement.clientWidth-off-size*1.3 : off;
+    // turn the rocket emoji to point upward
+    const angle = s.el.textContent === '🚀' ? -45 : Math.sin(s.t*3)*8;
+    s.el.style.fontSize = size+'px';
+    s.el.style.transform = `translate(${px}px,${s.y}px) rotate(${angle}deg)`;
+  }
+  if (!still) requestAnimationFrame(frame);
+}
+frame();
+
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.querySelectorAll('.card').forEach(card => {
+  card.onmousemove = e => {
+    if (still) return;
+    const r = card.getBoundingClientRect();
+    card.style.transform = `perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`;
+  };
+  card.onmouseleave = () => card.style.transform = '';
 });
 
-// Intersection Observer for fade-in animations
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+const roles = ['Full-Stack Developer','AI/ML Enthusiast','MCA Student'], out = document.getElementById('type');
+let n = 0, len = roles[0].length, step = -1;
+function type(){
+  len += step;
+  out.textContent = roles[n].slice(0, len) || '\u00a0';
+  let wait = step > 0 ? 90 : 45;
+  if (len <= 0){ step = 1; n = (n+1) % roles.length; }
+  else if (len >= roles[n].length){ step = -1; wait = 1600; }
+  setTimeout(type, wait);
+}
+if (!still) setTimeout(type, 2000);
 
-document.querySelectorAll('.fade-in').forEach(element => {
-    observer.observe(element);
+const dot = document.getElementById('dot'), log = document.getElementById('log');
+let busy = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function hop(id){
+  const node = document.getElementById(id), css = getComputedStyle(node);
+  dot.style.left = css.left; dot.style.top = css.top;
+  await wait(900);
+  node.classList.add('hit'); setTimeout(() => node.classList.remove('hit'), 600);
+}
+document.querySelectorAll('[data-pass]').forEach(b => b.onclick = async () => {
+  if (busy) return; busy = true;
+  const pass = b.dataset.pass;
+  dot.style.transition = 'none'; dot.style.left = '12%'; dot.style.top = '50%'; dot.style.opacity = 1;
+  dot.offsetWidth; dot.style.transition = 'left .9s, top .9s';
+  log.textContent = '“Where is my order?” is heading to the safety gate…';
+  await hop('gate'); await wait(500);
+  await hop(pass ? 'small' : 'big');
+  log.textContent = pass ? 'Demo only: an approved, confident adapter lets the small model answer.' : 'No adapter is approved yet, so the large model answers.';
+  dot.style.opacity = 0; busy = false;
 });
-
-// Smooth scrolling for navigation links
-document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        if (targetId && targetId !== '#') {
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
-    });
-});
+const steps = document.querySelectorAll('.steps span');
+let k = 0;
+if (!still) setInterval(() => { steps.forEach((el,i) => el.classList.toggle('on', i === k)); k = (k+1) % steps.length; }, 900);
 </script>
-
 </body>
 </html>
