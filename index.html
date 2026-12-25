@@ -62,6 +62,15 @@ footer{text-align:center;padding:30px;border-top:2px solid var(--paper)}
 nav{align-items:center;padding-top:6px;padding-bottom:6px}
 .logo svg{display:block}
 .links .btn{min-width:100px;text-align:center;font-size:30px;margin-right:18px}
+nav{padding-inline:calc(max(0px,(100% - 1200px)/2) + min(100%,1200px)*.08)}
+.sky-map{display:block;width:100%;max-width:640px;margin:auto}
+.sky-map polyline{fill:none;stroke:#f2f4ff55;stroke-dasharray:4 4}
+.sky-map text{fill:var(--paper);font-size:13px;text-anchor:middle}
+.star{fill:var(--sun);animation:blink 3s ease-in-out infinite}
+.stats,.patches{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 36px;margin-top:20px}
+.stats b{font:900 48px 'Big Shoulders Display',Impact,sans-serif;color:var(--sun);margin-right:6px}
+.patches span{width:110px;height:110px;border-radius:50%;border:3px solid var(--orange);outline:2px dashed var(--paper);outline-offset:-10px;display:grid;place-content:center;text-align:center;padding:16px;font:700 20px/1.1 'Big Shoulders Display',Impact,sans-serif}
+@keyframes blink{50%{opacity:.6}}
 </style>
 </head>
 <body>
@@ -70,9 +79,9 @@ nav{align-items:center;padding-top:6px;padding-bottom:6px}
 <nav>
   <a class="logo" href="#" aria-label="Krishna’s Orbit, back to top">
     <svg viewBox="0 0 220 56" width="200" height="51">
-      <g transform="rotate(-7 110 28)">
+      <g>
         <path id="path" d="M6 28a104 22 0 1 0 208 0a104 22 0 1 0 -208 0" fill="none" stroke="#ff3b30" stroke-width="1.2" opacity=".55"/>
-        <text x="110" y="37" text-anchor="middle" font-size="28" fill="#f2f4ff">Krishna’s Orbit</text>
+        <text x="110" y="29" dominant-baseline="central" text-anchor="middle" font-size="28" fill="#f2f4ff">Krishna’s Orbit</text>
         <circle r="5.5" fill="#ff3b30"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#path"/></animateMotion></circle>
       </g>
     </svg>
@@ -106,6 +115,25 @@ nav{align-items:center;padding-top:6px;padding-bottom:6px}
   <div class="skills reveal">
     <span>HTML5/CSS3</span><span>JavaScript</span><span>React.js</span><span>Responsive Design</span><span>Bootstrap</span><span>Node.js</span><span>Express.js</span><span>.NET</span><span>Python</span><span>Java</span><span>Flask</span><span>MongoDB</span><span>MySQL</span><span>Firebase</span><span>Vercel</span><span>REST APIs</span><span>Machine Learning</span><span>Data Structures</span><span>C++</span><span>Scikit-learn</span><span>Streamlit</span>
   </div>
+</section>
+
+<section id="leetcode">
+  <h2>LeetCode constellation</h2>
+  <p class="box">Each star is a topic I practise. The bigger the star, the more problems solved.</p>
+  <svg class="sky-map reveal" viewBox="0 0 400 340" role="img" aria-label="LeetCode problems solved by topic">
+    <polyline points="75,85 200,50 310,80 330,215 235,290 90,275 60,185 75,85"/>
+    <g><circle class="star" style="animation-delay:-0.0s" cx="190" cy="165" r="14.1"/><text x="190" y="195">Array 103</text></g>
+    <g><circle class="star" style="animation-delay:-0.4s" cx="75" cy="85" r="11.4"/><text x="75" y="112">Database 55</text></g>
+    <g><circle class="star" style="animation-delay:-0.8s" cx="310" cy="80" r="11.4"/><text x="310" y="107">String 55</text></g>
+    <g><circle class="star" style="animation-delay:-1.2s" cx="330" cy="215" r="10.2"/><text x="330" y="241">Math 39</text></g>
+    <g><circle class="star" style="animation-delay:-1.6s" cx="235" cy="290" r="10.2"/><text x="235" y="316">Hash Table 38</text></g>
+    <g><circle class="star" style="animation-delay:-2.0s" cx="90" cy="275" r="9.7"/><text x="90" y="301">Two Pointers 32</text></g>
+    <g><circle class="star" style="animation-delay:-2.4s" cx="200" cy="50" r="9.4"/><text x="200" y="75">Dynamic Programming 29</text></g>
+    <g><circle class="star" style="animation-delay:-2.8s" cx="60" cy="185" r="6.8"/><text x="60" y="208">Divide &amp; Conquer 8</text></g>
+  </svg>
+  <p class="stats"><span><b>183</b> solved in C++</span><span><b>55</b> solved in MySQL</span></p>
+  <div class="patches"><span>50 Days 2026</span><span>100 Days 2026</span><span>Top SQL 50</span></div>
+  <p style="text-align:center"><a class="btn" href="https://leetcode.com/u/5umI5BzB0l/" target="_blank" rel="noopener">View LeetCode ↗</a></p>
 </section>
 
 <section id="now">
@@ -267,7 +295,7 @@ document.querySelectorAll('[data-pass]').forEach(b => b.onclick = async () => {
   log.textContent = pass ? 'Demo only: an approved, confident adapter lets the small model answer.' : 'No adapter is approved yet, so the large model answers.';
   dot.style.opacity = 0; busy = false;
 });
-const steps = document.querySelectorAll('.steps span');
+const steps = document.querySelectorAll('.mission .steps span');
 let k = 0;
 if (!still) setInterval(() => { steps.forEach((el,i) => el.classList.toggle('on', i === k)); k = (k+1) % steps.length; }, 900);
 
